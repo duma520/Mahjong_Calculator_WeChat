@@ -1,0 +1,281 @@
+<!--pages/index/index.wxml 国标算番器-->
+<navigation-bar
+  wx:if="{{!landscape}}"
+  title="国标算番器"
+  back="{{false}}"
+  color="black"
+  background="#ffffff"
+/>
+
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view class="wrap {{landscape ? 'wrap-land' : ''}}">
+
+    <!-- ================= 算番 ================= -->
+    <block wx:if="{{view === 'calc'}}">
+
+      <!-- 牌池 + 模式（横屏时牌池排成 2 行 2 列） -->
+      <view class="col">
+        <view class="section {{landscape ? 'sec-land' : ''}}">
+          <view class="pool {{landscape ? 'pool-land' : ''}}">
+            <view class="pool-row {{landscape ? 'pool-row-land' : ''}}" wx:for="{{pool}}" wx:key="index" wx:for-item="row">
+              <view
+                class="tile pool-tile {{landscape ? 't-pool-sm' : ''}}"
+                wx:for="{{row}}"
+                wx:key="tid"
+                wx:for-item="t"
+                data-tid="{{t.tid}}"
+                bindtap="onPickTile"
+              >
+                <image class="tile-img" src="/assets/tiles/{{t.code}}.png" mode="aspectFit" />
+              </view>
+            </view>
+          </view>
+
+          <view class="mode-row {{landscape ? 'mode-row-land' : ''}}">
+            <view class="mode-btn mode-reset {{landscape ? 'mode-btn-sm' : ''}}" bindtap="onReset">重置</view>
+            <view
+              class="mode-btn {{landscape ? 'mode-btn-sm' : ''}} {{mode === item.key ? 'mode-btn-on' : ''}}"
+              wx:for="{{modeButtons}}"
+              wx:key="key"
+              data-key="{{item.key}}"
+              bindtap="onMode"
+            >{{item.name}}</view>
+
+            <!-- 横屏：和牌选项紧接在「暗杠」右边 -->
+            <block wx:if="{{landscape}}">
+              <view class="opt-pill opt-pill-sm {{tsumo ? 'opt-pill-on' : ''}}" bindtap="onToggleTsumo">
+                <view class="cb cb-sm {{tsumo ? 'cb-on' : ''}}">{{tsumo ? '✓' : ''}}</view>
+                <text class="opt-name opt-name-sm {{tsumo ? 'opt-name-on' : ''}}">自摸</text>
+              </view>
+              <view class="opt-pill opt-pill-sm {{lastTileOn ? 'opt-pill-on' : ''}}" bindtap="onToggleLastTile">
+                <view class="cb cb-sm {{lastTileOn ? 'cb-on' : ''}}">{{lastTileOn ? '✓' : ''}}</view>
+                <text class="opt-name opt-name-sm {{lastTileOn ? 'opt-name-on' : ''}}">和绝张</text>
+              </view>
+              <view
+                class="opt-pill opt-pill-sm {{item.on ? 'opt-pill-on' : ''}}"
+                wx:for="{{altOpts}}"
+                wx:key="key"
+                data-index="{{index}}"
+                bindtap="onToggleAlt"
+              >
+                <view class="cb cb-sm {{item.on ? 'cb-on' : ''}}">{{item.on ? '✓' : ''}}</view>
+                <text class="opt-name opt-name-sm {{item.on ? 'opt-name-on' : ''}}">{{item.name}}</text>
+              </view>
+            </block>
+          </view>
+        </view>
+      </view>
+
+      <!-- 选项 / 风圈风位 / 花牌 / 已选牌 / 结果 / 听牌 -->
+      <view class="col">
+
+        <view class="section {{landscape ? 'sec-land' : ''}}">
+          <!-- 竖屏：选项单独一行；横屏时已并入上面的模式行 -->
+          <view class="opt-row" wx:if="{{!landscape}}">
+            <view class="opt-pill {{tsumo ? 'opt-pill-on' : ''}}" bindtap="onToggleTsumo">
+              <view class="cb {{tsumo ? 'cb-on' : ''}}">{{tsumo ? '✓' : ''}}</view>
+              <text class="opt-name {{tsumo ? 'opt-name-on' : ''}}">自摸</text>
+            </view>
+
+            <view class="opt-pill {{lastTileOn ? 'opt-pill-on' : ''}}" bindtap="onToggleLastTile">
+              <view class="cb {{lastTileOn ? 'cb-on' : ''}}">{{lastTileOn ? '✓' : ''}}</view>
+              <text class="opt-name {{lastTileOn ? 'opt-name-on' : ''}}">和绝张</text>
+            </view>
+
+            <view
+              class="opt-pill {{item.on ? 'opt-pill-on' : ''}}"
+              wx:for="{{altOpts}}"
+              wx:key="key"
+              data-index="{{index}}"
+              bindtap="onToggleAlt"
+            >
+              <view class="cb {{item.on ? 'cb-on' : ''}}">{{item.on ? '✓' : ''}}</view>
+              <text class="opt-name {{item.on ? 'opt-name-on' : ''}}">{{item.name}}</text>
+            </view>
+          </view>
+
+          <!-- 横屏：风位接在北风圈右边，合成一行 -->
+          <view class="wind-rows {{landscape ? 'wind-rows-land' : ''}}">
+            <view class="pill-row {{landscape ? 'pill-row-land' : ''}}">
+              <view
+                class="pill {{landscape ? 'pill-sm' : ''}} {{item.on ? 'pill-on' : ''}}"
+                wx:for="{{roundWinds}}"
+                wx:key="i"
+                data-index="{{item.i}}"
+                bindtap="onRoundWind"
+              >{{item.name}}</view>
+            </view>
+
+            <view class="pill-row {{landscape ? 'pill-row-land' : ''}}">
+              <view
+                class="pill {{landscape ? 'pill-sm' : ''}} {{item.on ? 'pill-on' : ''}}"
+                wx:for="{{seatWinds}}"
+                wx:key="i"
+                data-index="{{item.i}}"
+                bindtap="onSeatWind"
+              >{{item.name}}</view>
+            </view>
+          </view>
+
+          <view class="flower-row {{landscape ? 'flower-row-land' : ''}}">
+            <view
+              class="tile flower-tile {{landscape ? 'flower-tile-sm' : ''}} {{item.on ? 'flower-on' : ''}}"
+              wx:for="{{flowerList}}"
+              wx:key="i"
+              data-index="{{item.i}}"
+              bindtap="onToggleFlower"
+            >
+              <image class="tile-img" src="/assets/flowers/{{item.code}}.png" mode="aspectFit" />
+            </view>
+            <text class="flower-count {{landscape ? 'flower-count-sm' : ''}}">{{flowers}} 张</text>
+          </view>
+        </view>
+
+        <!-- 已选牌 -->
+        <view class="section {{landscape ? 'sec-land' : ''}}">
+          <view class="picked-row" wx:if="{{meldGroups.length}}">
+            <text class="picked-label {{landscape ? 'picked-label-sm' : ''}}">副露</text>
+            <view class="picked-content">
+              <view
+                class="meld-inline"
+                wx:for="{{meldGroups}}"
+                wx:key="k"
+                wx:for-item="grp"
+                data-index="{{index}}"
+                bindtap="onRemoveMeld"
+              >
+                <view class="tile picked-tile {{landscape ? 't-sm' : ''}} {{t.back ? 'tile-back' : ''}}" wx:for="{{grp.tiles}}" wx:key="k" wx:for-item="t">
+                  <image wx:if="{{!t.back}}" class="tile-img" src="/assets/tiles/{{t.code}}.png" mode="aspectFit" />
+                  <view wx:else class="back-inner"></view>
+                </view>
+              </view>
+            </view>
+          </view>
+
+          <view class="picked-row">
+            <text class="picked-label {{landscape ? 'picked-label-sm' : ''}}">立牌</text>
+            <view class="picked-content">
+              <view class="tile picked-tile pending-tile {{landscape ? 't-sm' : ''}}" wx:for="{{pending}}" wx:key="k">
+                <image class="tile-img" src="/assets/tiles/{{item.code}}.png" mode="aspectFit" />
+              </view>
+              <view
+                class="tile picked-tile {{landscape ? 't-sm' : ''}}"
+                wx:for="{{slots}}"
+                wx:key="k"
+                data-index="{{index}}"
+                bindtap="onRemoveStand"
+              >
+                <image class="tile-img" src="/assets/tiles/{{item.code}}.png" mode="aspectFit" />
+              </view>
+              <view class="tile picked-tile tile-empty {{landscape ? 't-sm' : ''}}" wx:for="{{emptySlots}}" wx:key="k"></view>
+
+              <!-- 和张直接接在立牌右边，横竖屏一致，不再单独占一行 -->
+              <block wx:if="{{winTile}}">
+                <view class="picked-inline-label">和张</view>
+                <view class="tile picked-tile {{landscape ? 't-sm' : ''}} tile-win">
+                  <image class="tile-img" src="/assets/tiles/{{winTile.code}}.png" mode="aspectFit" />
+                </view>
+              </block>
+
+              <!-- 横屏：番种少时接在和张右边；番种多时整块另起一行，横向铺开 -->
+              <view class="result-inline {{score.chips.length > 4 ? 'result-inline-block' : ''}}" wx:if="{{landscape && score}}">
+                <text class="result-inline-total">{{score.total}} 番</text>
+                <text class="result-inline-ok {{score.ok ? 'ok-on' : 'ok-off'}}">{{score.ok ? '已达起和' : '未达起和'}}</text>
+                <view class="chip" wx:for="{{score.chips}}" wx:key="k">
+                  <text class="chip-v">{{item.value}}</text>
+                  <text class="chip-n">{{item.name}}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+
+          <view class="picked-row" wx:if="{{flowerSelected.length}}">
+            <text class="picked-label {{landscape ? 'picked-label-sm' : ''}}">花牌</text>
+            <view class="picked-content">
+              <view class="tile flower-tile {{landscape ? 'flower-tile-sm' : ''}}" wx:for="{{flowerSelected}}" wx:key="k">
+                <image class="tile-img" src="/assets/flowers/{{item.code}}.png" mode="aspectFit" />
+              </view>
+            </view>
+          </view>
+
+          <view class="picked-status {{landscape ? 'picked-status-sm' : ''}}">{{statusText}}</view>
+        </view>
+
+        <!-- 算番结果（横屏时已并入上面的立牌行） -->
+        <view class="section {{landscape ? 'sec-land' : ''}}" wx:if="{{score && !landscape}}">
+          <view class="result-head">
+            <text class="result-title {{landscape ? 'result-title-sm' : ''}}">算番结果</text>
+            <text class="result-pattern {{landscape ? 'result-pattern-sm' : ''}}">牌型：{{score.pattern}}</text>
+          </view>
+          <view class="result-total {{landscape ? 'result-total-sm' : ''}}">{{score.total}} 番</view>
+          <view class="result-ok {{landscape ? 'result-ok-sm' : ''}} {{score.ok ? 'ok-on' : 'ok-off'}}">{{score.okText}}</view>
+          <view class="chip-wrap">
+            <view class="chip {{landscape ? 'chip-sm' : ''}}" wx:for="{{score.chips}}" wx:key="k">
+              <text class="chip-v">{{item.value}}</text>
+              <text class="chip-n">{{item.name}}</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- 听牌 -->
+        <view class="section {{landscape ? 'sec-land' : ''}}" wx:if="{{waits}}">
+          <view class="waits-title {{landscape ? 'waits-title-sm' : ''}}">听 {{waits.count}} 张牌</view>
+          <view class="waits-row">
+            <view class="wait-item" wx:for="{{waits.tiles}}" wx:key="k">
+              <text class="wait-fan {{landscape ? 'wait-fan-sm' : ''}}">{{item.fan}}番</text>
+              <view class="tile wait-tile {{landscape ? 't-sm' : ''}}">
+                <image class="tile-img" src="/assets/tiles/{{item.code}}.png" mode="aspectFit" />
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <view class="hint {{landscape ? 'hint-sm' : ''}}" wx:if="{{hint}}">{{hint}}</view>
+      </view>
+    </block>
+
+    <!-- ================= 番表 ================= -->
+    <block wx:elif="{{view === 'fan'}}">
+      <view class="col">
+        <view class="section">
+          <view class="fan-group" wx:for="{{fanGroups}}" wx:key="fan" wx:for-item="grp">
+            <view class="fan-group-title">{{grp.fan}} 番</view>
+            <view class="fan-item" wx:for="{{grp.items}}" wx:key="n" wx:for-item="it">
+              <text class="fan-item-name">{{it.n}}</text>
+              <text class="fan-item-def">{{it.d}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <!-- ================= 用法 ================= -->
+    <block wx:else>
+      <view class="col">
+        <view class="section">
+          <view class="usage-card" wx:for="{{usage}}" wx:key="title" wx:for-item="blk">
+            <view class="usage-title">{{blk.title}}</view>
+            <view class="usage-line" wx:for="{{blk.lines}}" wx:key="*this">{{item}}</view>
+          </view>
+        </view>
+      </view>
+    </block>
+
+  </view>
+</scroll-view>
+
+<!-- 底部标签（横屏时整条隐藏，节省高度） -->
+<view class="tabbar" wx:if="{{!landscape}}">
+  <view class="tab {{view === 'calc' ? 'tab-on' : ''}}" data-view="calc" bindtap="onSwitchView">
+    <text class="tab-icon">⌂</text>
+    <text class="tab-name">算番</text>
+  </view>
+  <view class="tab {{view === 'fan' ? 'tab-on' : ''}}" data-view="fan" bindtap="onSwitchView">
+    <text class="tab-icon">☰</text>
+    <text class="tab-name">番表</text>
+  </view>
+  <view class="tab {{view === 'usage' ? 'tab-on' : ''}}" data-view="usage" bindtap="onSwitchView">
+    <text class="tab-icon">⚙</text>
+    <text class="tab-name">用法</text>
+  </view>
+</view>

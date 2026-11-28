@@ -1,0 +1,761 @@
+/**pages/index/index.wxss 国标算番器**/
+page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f2f3f5;
+}
+
+.scrollarea {
+  flex: 1;
+  overflow-y: hidden;
+}
+
+.wrap {
+  display: flex;
+  flex-direction: column;
+  padding: 10rpx 10rpx 30rpx;
+  box-sizing: border-box;
+}
+
+.section {
+  background-color: #ffffff;
+  border-radius: 10rpx;
+  padding: 14rpx 14rpx 12rpx;
+  margin-bottom: 10rpx;
+}
+
+/* ---------------- 牌面 ---------------- */
+.tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72rpx;
+  height: 98rpx;
+  border: 2rpx solid #2f7ff0;
+  border-radius: 8rpx;
+  background-color: #ffffff;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.tile-img {
+  width: 100%;
+  height: 100%;
+}
+
+/* 和张：外圈绿、内圈红 */
+.tile-win {
+  border-color: #27ae60;
+  box-shadow: 0 0 0 2rpx #e74c3c inset;
+}
+
+/* ---------------- 牌池 ---------------- */
+.pool-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  margin-bottom: 6rpx;
+}
+
+.pool-tile {
+  margin-right: 6rpx;
+}
+
+/* ---------------- 模式 ---------------- */
+.mode-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-top: 12rpx;
+}
+
+.mode-btn {
+  flex: 1;
+  height: 70rpx;
+  line-height: 70rpx;
+  margin-left: 8rpx;
+  text-align: center;
+  font-size: 27rpx;
+  color: #1f2329;
+  background-color: #ffffff;
+  border: 2rpx solid #e3e6ea;
+  border-radius: 8rpx;
+  box-sizing: border-box;
+}
+
+.mode-btn-on {
+  background-color: #2f7ff0;
+  border-color: #2f7ff0;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.mode-reset {
+  flex: 0 0 92rpx;
+  margin-left: 0;
+  background-color: #d9363e;
+  border-color: #d9363e;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* ---------------- 和牌选项 ---------------- */
+.opt-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.opt-pill {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  height: 72rpx;
+  margin-right: 10rpx;
+  padding: 0 6rpx;
+  background-color: #ffffff;
+  border: 2rpx solid #e3e6ea;
+  border-radius: 10rpx;
+  box-sizing: border-box;
+}
+
+.opt-pill-on {
+  background-color: #2f7ff0;
+  border-color: #2f7ff0;
+}
+
+.cb {
+  width: 30rpx;
+  height: 30rpx;
+  line-height: 30rpx;
+  text-align: center;
+  font-size: 20rpx;
+  color: #ffffff;
+  border: 2rpx solid #c9cdd4;
+  border-radius: 5rpx;
+  box-sizing: border-box;
+  margin-right: 6rpx;
+  flex: 0 0 30rpx;
+}
+
+.cb-on {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: #2f7ff0;
+  font-weight: 700;
+}
+
+.opt-name {
+  font-size: 24rpx;
+  color: #1f2329;
+}
+
+.opt-name-on {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* ---------------- 风圈 / 风位 ---------------- */
+.pill-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-top: 12rpx;
+}
+
+.pill {
+  flex: 1;
+  height: 60rpx;
+  line-height: 60rpx;
+  margin-right: 10rpx;
+  text-align: center;
+  font-size: 24rpx;
+  color: #1f2329;
+  background-color: #ffffff;
+  border: 2rpx solid #e3e6ea;
+  border-radius: 30rpx;
+  box-sizing: border-box;
+}
+
+.pill-on {
+  background-color: #2f7ff0;
+  border-color: #2f7ff0;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* ---------------- 花牌 ---------------- */
+.flower-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 12rpx;
+}
+
+.flower-tile {
+  width: 68rpx;
+  height: 94rpx;
+  margin-right: 7rpx;
+  border-color: #dfe3e8;
+}
+
+.flower-on {
+  border-color: #2f7ff0;
+  background-color: #eef4ff;
+}
+
+.flower-count {
+  font-size: 24rpx;
+  color: #5b6169;
+  margin-left: 6rpx;
+}
+
+/* ---------------- 已选牌 ---------------- */
+.picked-row {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  margin-bottom: 8rpx;
+}
+
+.picked-label {
+  flex: 0 0 56rpx;
+  width: 56rpx;
+  font-size: 24rpx;
+  color: #8a9099;
+  line-height: 98rpx;
+}
+
+.picked-content {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.picked-tile {
+  margin: 0 7rpx 7rpx 0;
+}
+
+/* 跟在立牌右侧的「和张」小标签（竖屏尺寸，横屏块里有更小的覆盖） */
+.picked-inline-label {
+  flex: 0 0 auto;
+  font-size: 24rpx;
+  color: #8a9099;
+  line-height: 98rpx;
+  margin: 0 6rpx 0 10rpx;
+}
+
+.meld-inline {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-right: 18rpx;
+  margin-bottom: 7rpx;
+}
+
+/* 暗杠的第 2、3 张：牌背 */
+.tile-back {
+  background-color: #2f6f5b;
+  border-color: #2f6f5b;
+  padding: 7rpx;
+}
+
+.back-inner {
+  width: 100%;
+  height: 100%;
+  border: 2rpx solid rgba(255, 255, 255, 0.55);
+  border-radius: 4rpx;
+  box-sizing: border-box;
+}
+
+.pending-tile {
+  border-style: dashed;
+}
+
+.tile-empty {
+  border: 2rpx dashed #dfe3e8;
+  background-color: #fafbfc;
+}
+
+.picked-status {
+  font-size: 23rpx;
+  color: #8a9099;
+  margin-top: 4rpx;
+}
+
+/* ---------------- 算番结果 ---------------- */
+.result-head {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 6rpx;
+}
+
+.result-title {
+  font-size: 26rpx;
+  color: #8a9099;
+}
+
+.result-pattern {
+  font-size: 24rpx;
+  color: #5b6169;
+}
+
+.result-total {
+  font-size: 64rpx;
+  font-weight: 700;
+  color: #1f2329;
+  line-height: 1.2;
+}
+
+.result-ok {
+  font-size: 24rpx;
+  margin: 4rpx 0 14rpx;
+}
+
+.ok-on {
+  color: #27ae60;
+}
+
+.ok-off {
+  color: #d9363e;
+}
+
+.chip-wrap {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.chip {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  background-color: #eef4ff;
+  border-radius: 8rpx;
+  padding: 8rpx 14rpx;
+  margin: 0 12rpx 12rpx 0;
+}
+
+.chip-v {
+  font-size: 24rpx;
+  color: #2f7ff0;
+  font-weight: 700;
+  margin-right: 8rpx;
+}
+
+.chip-n {
+  font-size: 24rpx;
+  color: #1f2329;
+}
+
+/* ---------------- 听牌 ---------------- */
+.waits-title {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #1f2329;
+  margin-bottom: 12rpx;
+}
+
+.waits-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.wait-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 6rpx 10rpx;
+}
+
+.wait-fan {
+  font-size: 20rpx;
+  color: #1f2329;
+  margin-bottom: 4rpx;
+}
+
+.wait-tile {
+  width: 60rpx;
+  height: 82rpx;
+}
+
+/* ---------------- 提示 ---------------- */
+.hint {
+  padding: 10rpx 4rpx 0;
+  font-size: 24rpx;
+  color: #8a9099;
+}
+
+/* ---------------- 番表 ---------------- */
+.fan-group {
+  margin-bottom: 22rpx;
+}
+
+.fan-group-title {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #2f7ff0;
+  padding: 8rpx 0;
+  border-bottom: 2rpx solid #eef0f3;
+  margin-bottom: 8rpx;
+}
+
+.fan-item {
+  display: flex;
+  flex-direction: column;
+  padding: 8rpx 0;
+  border-bottom: 2rpx solid #f6f7f9;
+}
+
+.fan-item-name {
+  font-size: 27rpx;
+  color: #1f2329;
+  font-weight: 600;
+}
+
+.fan-item-def {
+  font-size: 23rpx;
+  color: #8a9099;
+  line-height: 1.6;
+  margin-top: 4rpx;
+}
+
+/* ---------------- 用法 ---------------- */
+.usage-card {
+  margin-bottom: 22rpx;
+}
+
+.usage-title {
+  font-size: 27rpx;
+  font-weight: 700;
+  color: #1f2329;
+  margin-bottom: 8rpx;
+}
+
+.usage-line {
+  font-size: 25rpx;
+  color: #5b6169;
+  line-height: 1.8;
+}
+
+/* ---------------- 底部标签 ---------------- */
+.tabbar {
+  display: flex;
+  flex-direction: row;
+  height: 100rpx;
+  border-top: 2rpx solid #eef0f3;
+  background-color: #ffffff;
+}
+
+.tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #8a9099;
+}
+
+.tab-on {
+  color: #2f7ff0;
+}
+
+.tab-icon {
+  font-size: 34rpx;
+  line-height: 1.1;
+}
+
+.tab-name {
+  font-size: 20rpx;
+  line-height: 1.4;
+}
+
+/* ================= 横屏紧凑布局 ================= */
+/* 横屏（宽 > 高）时：牌池 2 行 2 列，和牌选项并入模式行，风位并入风圈行，各处压扁 */
+
+.wrap-land {
+  padding: 6rpx 6rpx 12rpx;
+}
+
+.sec-land {
+  padding: 8rpx 10rpx;
+  margin-bottom: 6rpx;
+}
+
+/* ---- 牌池：4 行 → 2 行 2 列 ---- */
+.pool-land {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.pool-row-land {
+  width: 50%;
+  margin-bottom: 3rpx;
+}
+
+.t-pool-sm {
+  width: 33rpx;
+  height: 45rpx;
+  margin-right: 3rpx;
+  border-width: 1rpx;
+  border-radius: 3rpx;
+}
+
+/* ---- 模式按钮 + 和牌选项同一行 ---- */
+.mode-row-land {
+  flex-wrap: wrap;
+  margin-top: 4rpx;
+}
+
+.mode-btn-sm {
+  flex: 1;
+  height: 24rpx;
+  line-height: 24rpx;
+  margin-left: 2rpx;
+  font-size: 10rpx;
+  border-width: 1rpx;
+  border-radius: 3rpx;
+}
+
+.wrap-land .mode-reset {
+  flex: 0 0 32rpx;
+  margin-left: 0;
+  font-size: 10rpx;
+}
+
+.opt-pill-sm {
+  flex: 0 0 auto;
+  height: 24rpx;
+  margin: 0 0 0 3rpx;
+  padding: 0 4rpx;
+  border-width: 1rpx;
+  border-radius: 3rpx;
+}
+
+.cb-sm {
+  flex: 0 0 11rpx;
+  width: 11rpx;
+  height: 11rpx;
+  line-height: 11rpx;
+  font-size: 7rpx;
+  margin-right: 2rpx;
+  border-width: 1rpx;
+  border-radius: 2rpx;
+}
+
+.opt-name-sm {
+  font-size: 10rpx;
+}
+
+/* ---- 风圈 / 风位合并一行 ---- */
+.wind-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.wind-rows-land {
+  flex-direction: row;
+  margin-top: 3rpx;
+}
+
+.pill-row-land {
+  flex: 1;
+  margin-top: 0;
+}
+
+.pill-sm {
+  height: 22rpx;
+  line-height: 22rpx;
+  font-size: 10rpx;
+  margin-right: 2rpx;
+  border-width: 1rpx;
+  border-radius: 11rpx;
+}
+
+/* ---- 花牌 ---- */
+.flower-row-land {
+  margin-top: 4rpx;
+}
+
+.flower-tile-sm {
+  width: 31rpx;
+  height: 43rpx;
+  margin-right: 3rpx;
+  border-width: 1rpx;
+  border-radius: 3rpx;
+}
+
+.flower-count-sm {
+  font-size: 10rpx;
+  margin-left: 4rpx;
+}
+
+/* ---- 已选牌 ---- */
+/* 「已选牌」标题已整体移除，直接显示副露 / 立牌 / 和张 */
+
+.picked-label-sm {
+  flex: 0 0 30rpx;
+  width: 30rpx;
+  font-size: 10rpx;
+  line-height: 47rpx;
+}
+
+/* 横屏：跟在立牌右侧的「和张」小标签 */
+.picked-inline-label {
+  flex: 0 0 auto;
+  font-size: 10rpx;
+  color: #8a9099;
+  line-height: 47rpx;
+  margin: 0 4rpx 0 8rpx;
+}
+
+.t-sm {
+  width: 33rpx;
+  height: 45rpx;
+  border-width: 1rpx;
+  border-radius: 3rpx;
+}
+
+.wrap-land .picked-tile {
+  margin: 0 3rpx 3rpx 0;
+}
+
+/* 副露组间距收紧，4 组杠也能排进一行 */
+.wrap-land .meld-inline {
+  margin-right: 8rpx;
+  margin-bottom: 3rpx;
+}
+
+/* 小牌上的牌背内框 */
+.wrap-land .tile-back {
+  padding: 3rpx;
+}
+
+.wrap-land .back-inner {
+  border-width: 1rpx;
+}
+
+.picked-status-sm {
+  font-size: 10rpx;
+  margin-top: 2rpx;
+}
+
+/* ---- 算番结果 ---- */
+.result-title-sm {
+  font-size: 13rpx;
+}
+
+.result-pattern-sm {
+  font-size: 11rpx;
+}
+
+.result-total-sm {
+  font-size: 38rpx;
+}
+
+.result-ok-sm {
+  font-size: 11rpx;
+  margin: 2rpx 0 6rpx;
+}
+
+.chip-sm {
+  padding: 2rpx 8rpx;
+  margin: 0 6rpx 6rpx 0;
+  border-radius: 5rpx;
+}
+
+.chip-sm .chip-v,
+.chip-sm .chip-n {
+  font-size: 12rpx;
+}
+
+.chip-sm .chip-v {
+  margin-right: 4rpx;
+}
+
+/* ---- 听牌 ---- */
+.waits-title-sm {
+  font-size: 13rpx;
+  margin-bottom: 4rpx;
+}
+
+.wait-fan-sm {
+  font-size: 10rpx;
+  margin-bottom: 2rpx;
+}
+
+.wrap-land .wait-item {
+  margin: 0 4rpx 6rpx;
+}
+
+/* ---- 提示 ---- */
+.hint-sm {
+  padding: 4rpx 4rpx 0;
+  font-size: 12rpx;
+}
+
+/* ---- 横屏：算番结果并入立牌行，跟在和张右侧 ---- */
+/* flex-basis 用 0：先占住和张右侧的剩余宽度，再在这个宽度内换行。
+   若用 auto（内容宽度），Skyline 会先判断超宽、把整块换到下一行 */
+.result-inline {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  flex: 1 1 0;
+  min-width: 120rpx;
+  margin-left: 8rpx;
+}
+
+/* 番种较多（>4 个）时整块另起一行，用整行宽度横向排列，避免被挤成窄列 */
+.result-inline-block {
+  flex: 1 1 100%;
+  margin-left: 0;
+}
+
+.result-inline-total {
+  flex: 0 0 auto;
+  font-size: 22rpx;
+  font-weight: 700;
+  color: #1f2329;
+  line-height: 47rpx;
+  margin-right: 4rpx;
+  white-space: nowrap;
+}
+
+.result-inline-ok {
+  flex: 0 0 auto;
+  font-size: 10rpx;
+  margin-right: 6rpx;
+  white-space: nowrap;
+}
+
+.result-inline .chip {
+  flex: 0 0 auto;
+  padding: 1rpx 6rpx;
+  margin: 0 4rpx 2rpx 0;
+  border-radius: 3rpx;
+}
+
+.result-inline .chip-v,
+.result-inline .chip-n {
+  font-size: 10rpx;
+}
+
+.result-inline .chip-v {
+  margin-right: 3rpx;
+}
+
+/* 横屏下底部标签栏整条隐藏（WXML 用 wx:if 控制） */
+

@@ -1,0 +1,30 @@
+# 微信开发者工具的个人本地配置（含本机偏好，不应提交）
+project.private.config.json
+
+# 依赖与构建产物
+node_modules/
+miniprogram_npm/
+dist/
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.suo
+*.swp
+
+# 日志与临时文件
+*.log
+*.tmp
+*.bak
+~$*
+
+# 压缩包（发布资产由 Release 单独产出）
+*.zip
+*.7z
+*.rar
+
+# 临时备份目录
+backup/
