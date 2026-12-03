@@ -1,10 +1,11 @@
 <!--pages/index/index.wxml 国标算番器-->
+<!-- 竖屏 / 横屏都显示标题栏：横屏时用它压住右上角胶囊与挖孔，避免牌池被遮 -->
 <navigation-bar
-  wx:if="{{!landscape}}"
   title="国标算番器"
   back="{{false}}"
   color="black"
   background="#ffffff"
+  compact="{{landscape}}"
 />
 
 <scroll-view class="scrollarea" scroll-y type="list">
@@ -31,18 +32,21 @@
             </view>
           </view>
 
+          <!-- 第一行：模式（粉） + 和牌选项（绿），横屏时并排成左右两列 -->
           <view class="mode-row {{landscape ? 'mode-row-land' : ''}}">
-            <view class="mode-btn mode-reset {{landscape ? 'mode-btn-sm' : ''}}" bindtap="onReset">重置</view>
-            <view
-              class="mode-btn {{landscape ? 'mode-btn-sm' : ''}} {{mode === item.key ? 'mode-btn-on' : ''}}"
-              wx:for="{{modeButtons}}"
-              wx:key="key"
-              data-key="{{item.key}}"
-              bindtap="onMode"
-            >{{item.name}}</view>
+            <view class="mode-group">
+              <view class="mode-btn mode-reset {{landscape ? 'mode-btn-sm' : ''}}" bindtap="onReset">重置</view>
+              <view
+                class="mode-btn {{landscape ? 'mode-btn-sm' : ''}} {{mode === item.key ? 'mode-btn-on' : ''}}"
+                wx:for="{{modeButtons}}"
+                wx:key="key"
+                data-key="{{item.key}}"
+                bindtap="onMode"
+              >{{item.name}}</view>
+            </view>
 
-            <!-- 横屏：和牌选项紧接在「暗杠」右边 -->
-            <block wx:if="{{landscape}}">
+            <!-- 横屏：和牌选项独立成绿色块，与模式块并排 -->
+            <view class="opt-row opt-row-land" wx:if="{{landscape}}">
               <view class="opt-pill opt-pill-sm {{tsumo ? 'opt-pill-on' : ''}}" bindtap="onToggleTsumo">
                 <view class="cb cb-sm {{tsumo ? 'cb-on' : ''}}">{{tsumo ? '✓' : ''}}</view>
                 <text class="opt-name opt-name-sm {{tsumo ? 'opt-name-on' : ''}}">自摸</text>
@@ -61,7 +65,7 @@
                 <view class="cb cb-sm {{item.on ? 'cb-on' : ''}}">{{item.on ? '✓' : ''}}</view>
                 <text class="opt-name opt-name-sm {{item.on ? 'opt-name-on' : ''}}">{{item.name}}</text>
               </view>
-            </block>
+            </view>
           </view>
         </view>
       </view>
@@ -106,7 +110,7 @@
               >{{item.name}}</view>
             </view>
 
-            <view class="pill-row {{landscape ? 'pill-row-land' : ''}}">
+            <view class="pill-row pill-row-seat {{landscape ? 'pill-row-land' : ''}}">
               <view
                 class="pill {{landscape ? 'pill-sm' : ''}} {{item.on ? 'pill-on' : ''}}"
                 wx:for="{{seatWinds}}"
@@ -169,10 +173,10 @@
               </view>
               <view class="tile picked-tile tile-empty {{landscape ? 't-sm' : ''}}" wx:for="{{emptySlots}}" wx:key="k"></view>
 
-              <!-- 和张直接接在立牌右边，横竖屏一致，不再单独占一行 -->
+              <!-- 和张直接接在立牌右边，横竖屏一致，不再单独占一行；点一下可取消这张 -->
               <block wx:if="{{winTile}}">
                 <view class="picked-inline-label">和张</view>
-                <view class="tile picked-tile {{landscape ? 't-sm' : ''}} tile-win">
+                <view class="tile picked-tile {{landscape ? 't-sm' : ''}} tile-win" bindtap="onRemoveWin">
                   <image class="tile-img" src="/assets/tiles/{{winTile.code}}.png" mode="aspectFit" />
                 </view>
               </block>
@@ -185,15 +189,6 @@
                   <text class="chip-v">{{item.value}}</text>
                   <text class="chip-n">{{item.name}}</text>
                 </view>
-              </view>
-            </view>
-          </view>
-
-          <view class="picked-row" wx:if="{{flowerSelected.length}}">
-            <text class="picked-label {{landscape ? 'picked-label-sm' : ''}}">花牌</text>
-            <view class="picked-content">
-              <view class="tile flower-tile {{landscape ? 'flower-tile-sm' : ''}}" wx:for="{{flowerSelected}}" wx:key="k">
-                <image class="tile-img" src="/assets/flowers/{{item.code}}.png" mode="aspectFit" />
               </view>
             </view>
           </view>
@@ -221,7 +216,14 @@
         <view class="section {{landscape ? 'sec-land' : ''}}" wx:if="{{waits}}">
           <view class="waits-title {{landscape ? 'waits-title-sm' : ''}}">听 {{waits.count}} 张牌</view>
           <view class="waits-row">
-            <view class="wait-item" wx:for="{{waits.tiles}}" wx:key="k">
+            <view
+              class="wait-item"
+              wx:for="{{waits.tiles}}"
+              wx:key="k"
+              data-tid="{{item.tid}}"
+              bindtap="onPickWait"
+              hover-class="wait-item-hover"
+            >
               <text class="wait-fan {{landscape ? 'wait-fan-sm' : ''}}">{{item.fan}}番</text>
               <view class="tile wait-tile {{landscape ? 't-sm' : ''}}">
                 <image class="tile-img" src="/assets/tiles/{{item.code}}.png" mode="aspectFit" />
@@ -264,8 +266,12 @@
   </view>
 </scroll-view>
 
-<!-- 底部标签（横屏时整条隐藏，节省高度） -->
-<view class="tabbar" wx:if="{{!landscape}}">
+<!-- 竖屏：底部标签栏可收起，默认收起；🔺 展开 / 🔻 收起。横屏整条隐藏 -->
+<view class="tab-toggle {{tabbarOpen ? 'tab-toggle-open' : ''}}" wx:if="{{!landscape}}" bindtap="onToggleTabbar">
+  <text class="tab-toggle-icon">{{tabbarOpen ? '🔻' : '🔺'}}</text>
+</view>
+
+<view class="tabbar" wx:if="{{!landscape && tabbarOpen}}">
   <view class="tab {{view === 'calc' ? 'tab-on' : ''}}" data-view="calc" bindtap="onSwitchView">
     <text class="tab-icon">⌂</text>
     <text class="tab-name">算番</text>

@@ -1,5 +1,5 @@
 // pages/index/index.js
-// 国标麻将算番器（由桌面版 Python 算番核心 mahjong_core 移植为纯 JS）
+// 国标麻将算番器（由桌面版算番核心 mahjong_core.py 移植为纯 JS）
 //
 // 牌张编码（与桌面版一致）：
 //   0..8   B1..B9   筒
@@ -1610,8 +1610,8 @@ const USAGE_BLOCKS = [
     title: '算番与听牌',
     lines: [
       '立牌填满时自动算番：显示和张、总番与命中的番种。',
-      '差一张时显示「听 N 张牌」，每张牌上方是它的番数。',
-      '立牌的最后一张默认是和张。',
+      '差一张时显示「听 N 张牌」，点其中任意一张就当作和张，直接算番。',
+      '立牌的最后一张默认是和张，直接点这张牌可以取消它（退回差一张的状态）。',
       '番种合计满 8 分才算起和，花牌每张 1 番但不计入起和分。'
     ]
   },
@@ -1669,6 +1669,8 @@ function makeFlowerList() {
 Page({
   data: {
     landscape: false,
+    // 竖屏底部标签栏：默认收起，点 🔺 展开、🔻 收起
+    tabbarOpen: false,
     view: 'calc',
     pool: makePool(),
     modeButtons: MODE_BUTTONS,
@@ -1733,8 +1735,17 @@ Page({
 
   onReset() {
     this.s = { stand: [], melds: [], pending: [] };
-    this.setData({ mode: 'stand', flowerList: makeFlowerList(), flowers: 0 },
-      () => this.recalc());
+    // 四个区域全部回到初始状态：模式 / 选项 / 风圈 / 风位
+    this.setData({
+      mode: 'stand',
+      tsumo: false,
+      lastTileOn: false,
+      altOpts: makeAltItems(false),
+      roundWinds: makeWinds('风圈'),
+      seatWinds: makeWinds('风位'),
+      flowerList: makeFlowerList(),
+      flowers: 0
+    }, () => this.recalc());
   },
 
   onPickTile(e) {
@@ -1830,6 +1841,24 @@ Page({
     this.recalc();
   },
 
+  // 点「和张」取消这张：退回差一张的状态（显示听牌），再点牌池即可换成别的和张
+  onRemoveWin() {
+    if (!this.s.stand.length) return;
+    this.s.stand.pop();
+    this.recalc();
+  },
+
+  // 点听牌里的某一张：直接当作和张加进立牌并算番
+  onPickWait(e) {
+    const tid = Number(e.currentTarget.dataset.tid);
+    if (this.countTile(tid) >= 4) {
+      this.setData({ hint: '这种牌已经 4 张了' });
+      return;
+    }
+    this.s.stand.push(tid);
+    this.recalc();
+  },
+
   // 自摸：勾上后后两项换成 杠上开花 / 妙手回春，取消则换回 抢杠和 / 海底捞月
   onToggleTsumo() {
     const tsumo = !this.data.tsumo;
@@ -1880,6 +1909,10 @@ Page({
 
   onSwitchView(e) {
     this.setData({ view: e.currentTarget.dataset.view });
+  },
+
+  onToggleTabbar() {
+    this.setData({ tabbarOpen: !this.data.tabbarOpen });
   },
 
   /* ---------------- 派生数据 ---------------- */
@@ -1950,7 +1983,7 @@ Page({
         for (let i = 0; i < list.length; i++) {
           const t = list[i];
           const s2 = scoreHand(melds, stand.concat([t]), t, opts);
-          items.push({ k: 'w' + t, code: codeOf(t), fan: s2.ok ? s2.total : s2.base });
+          items.push({ k: 'w' + t, tid: t, code: codeOf(t), fan: s2.ok ? s2.total : s2.base });
         }
         items.sort((a, b) => b.fan - a.fan);
         waits = { count: items.length, tiles: items };

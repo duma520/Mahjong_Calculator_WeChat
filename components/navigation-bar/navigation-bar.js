@@ -50,6 +50,12 @@ Component({
       type: Number,
       value: 1
     },
+    // 紧凑模式：用更矮的标题栏（横屏用），仍然保证盖住右上角胶囊 / 挖孔
+    compact: {
+      type: Boolean,
+      value: false,
+      observer: '_compactChange'
+    },
   },
   /**
    * 组件的初始数据
@@ -59,23 +65,38 @@ Component({
   },
   lifetimes: {
     attached() {
-      const rect = wx.getMenuButtonBoundingClientRect()
-      const platform = (wx.getDeviceInfo() || wx.getSystemInfoSync()).platform
-      const isAndroid = platform === 'android'
-      const isDevtools = platform === 'devtools'
-      const { windowWidth, safeArea: { top = 0, bottom = 0 } = {} } = wx.getWindowInfo() || wx.getSystemInfoSync()
-      this.setData({
-        ios: !isAndroid,
-        innerPaddingRight: `padding-right: ${windowWidth - rect.left}px`,
-        leftWidth: `width: ${windowWidth - rect.left}px`,
-        safeAreaTop: isDevtools || isAndroid ? `height: calc(var(--height) + ${top}px); padding-top: ${top}px` : ``
-      })
+      this._layout()
     },
   },
   /**
    * 组件的方法列表
    */
   methods: {
+    // 计算状态栏偏移与自身高度：不依赖 env(safe-area-inset-top)，
+    // 避免部分机型上高度塌陷、被右上角胶囊／挖孔压住
+    _layout() {
+      const rect = wx.getMenuButtonBoundingClientRect()
+      const platform = (wx.getDeviceInfo() || wx.getSystemInfoSync()).platform
+      const isAndroid = platform === 'android'
+      const win = wx.getWindowInfo ? wx.getWindowInfo() : wx.getSystemInfoSync()
+      const windowWidth = win.windowWidth || 375
+      // 状态栏高度：优先 statusBarHeight，退回 safeArea.top，再退回 20px
+      const statusBarTop = win.statusBarHeight || (win.safeArea && win.safeArea.top) || 20
+      // 横屏（compact）：内容区高 27px，比原来的 40px 少 1/3
+      // 竖屏：iOS 44 → 22px / 安卓 48 → 24px，各减一半
+      const barHeight = this.data.compact ? 27 : (isAndroid ? 24 : 22)
+      this.setData({
+        ios: !isAndroid,
+        innerPaddingRight: `padding-right: ${windowWidth - rect.left}px`,
+        leftWidth: `width: ${windowWidth - rect.left}px`,
+        barStyle: `height: ${barHeight + statusBarTop}px; padding-top: ${statusBarTop}px;`
+      })
+    },
+
+    _compactChange() {
+      this._layout()
+    },
+
     _showChange(show) {
       const animated = this.data.animated
       let displayStyle = ''

@@ -14,15 +14,15 @@ page {
 .wrap {
   display: flex;
   flex-direction: column;
-  padding: 10rpx 10rpx 30rpx;
+  padding: 6rpx 6rpx 10rpx;
   box-sizing: border-box;
 }
 
 .section {
   background-color: #ffffff;
   border-radius: 10rpx;
-  padding: 14rpx 14rpx 12rpx;
-  margin-bottom: 10rpx;
+  padding: 8rpx 9rpx 6rpx;
+  margin-bottom: 4rpx;
 }
 
 /* ---------------- 牌面 ---------------- */
@@ -31,8 +31,8 @@ page {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 72rpx;
-  height: 98rpx;
+  width: 62rpx;
+  height: 78rpx;
   border: 2rpx solid #2f7ff0;
   border-radius: 8rpx;
   background-color: #ffffff;
@@ -56,28 +56,43 @@ page {
   display: flex;
   flex-direction: row;
   justify-content: flex-start;
-  margin-bottom: 6rpx;
+  margin-bottom: 3rpx;
 }
 
 .pool-tile {
-  margin-right: 6rpx;
+  margin-right: 16rpx;
 }
 
 /* ---------------- 模式 ---------------- */
+/* 四个功能区的马卡龙底色：模式=粉、选项=绿、风圈=米黄、风位=紫 */
 .mode-row {
   display: flex;
   flex-direction: row;
   align-items: center;
-  margin-top: 12rpx;
+  margin-top: 4rpx;
+}
+
+/* 模式色块（粉）：竖屏独占一行，横屏时与选项绿块左右并排 */
+.mode-group {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 5rpx;
+  background-color: #fbdce8;
+  border-radius: 10rpx;
+  box-sizing: border-box;
 }
 
 .mode-btn {
   flex: 1;
-  height: 70rpx;
-  line-height: 70rpx;
-  margin-left: 8rpx;
+  height: 44rpx;
+  line-height: 44rpx;
+  margin-left: 5rpx;
   text-align: center;
-  font-size: 27rpx;
+  font-size: 23rpx;
+  white-space: nowrap;
+  overflow: hidden;
   color: #1f2329;
   background-color: #ffffff;
   border: 2rpx solid #e3e6ea;
@@ -93,7 +108,7 @@ page {
 }
 
 .mode-reset {
-  flex: 0 0 92rpx;
+  flex: 0 0 72rpx;
   margin-left: 0;
   background-color: #d9363e;
   border-color: #d9363e;
@@ -106,6 +121,9 @@ page {
   display: flex;
   flex-direction: row;
   align-items: center;
+  padding: 5rpx;
+  background-color: #d3efdc;   /* 绿 - 选项 */
+  border-radius: 10rpx;
 }
 
 .opt-pill {
@@ -114,9 +132,9 @@ page {
   flex-direction: row;
   align-items: center;
   justify-content: center;
-  height: 72rpx;
-  margin-right: 10rpx;
-  padding: 0 6rpx;
+  height: 44rpx;
+  margin-right: 5rpx;
+  padding: 0 3rpx;
   background-color: #ffffff;
   border: 2rpx solid #e3e6ea;
   border-radius: 10rpx;
@@ -129,17 +147,17 @@ page {
 }
 
 .cb {
-  width: 30rpx;
-  height: 30rpx;
-  line-height: 30rpx;
+  width: 22rpx;
+  height: 22rpx;
+  line-height: 22rpx;
   text-align: center;
-  font-size: 20rpx;
+  font-size: 16rpx;
   color: #ffffff;
   border: 2rpx solid #c9cdd4;
-  border-radius: 5rpx;
+  border-radius: 4rpx;
   box-sizing: border-box;
-  margin-right: 6rpx;
-  flex: 0 0 30rpx;
+  margin-right: 4rpx;
+  flex: 0 0 22rpx;
 }
 
 .cb-on {
@@ -150,8 +168,9 @@ page {
 }
 
 .opt-name {
-  font-size: 24rpx;
+  font-size: 21rpx;
   color: #1f2329;
+  white-space: nowrap;
 }
 
 .opt-name-on {
@@ -164,21 +183,31 @@ page {
   display: flex;
   flex-direction: row;
   align-items: center;
-  margin-top: 12rpx;
+  margin-top: 4rpx;
+  padding: 5rpx;
+  background-color: #f6eab8;
+  border-radius: 10rpx;
+}
+
+/* 风位行：换成浅紫底 */
+.pill-row-seat {
+  background-color: #e1d2f3;
 }
 
 .pill {
   flex: 1;
-  height: 60rpx;
-  line-height: 60rpx;
-  margin-right: 10rpx;
+  height: 42rpx;
+  line-height: 42rpx;
+  margin-right: 5rpx;
   text-align: center;
-  font-size: 24rpx;
+  font-size: 21rpx;
   color: #1f2329;
   background-color: #ffffff;
   border: 2rpx solid #e3e6ea;
-  border-radius: 30rpx;
+  border-radius: 21rpx;
   box-sizing: border-box;
+  white-space: nowrap;
+  overflow: hidden;
 }
 
 .pill-on {
@@ -194,13 +223,13 @@ page {
   flex-direction: row;
   flex-wrap: wrap;
   align-items: center;
-  margin-top: 12rpx;
+  margin-top: 4rpx;
 }
 
 .flower-tile {
-  width: 68rpx;
-  height: 94rpx;
-  margin-right: 7rpx;
+  width: 52rpx;
+  height: 68rpx;
+  margin-right: 4rpx;
   border-color: #dfe3e8;
 }
 
@@ -210,9 +239,9 @@ page {
 }
 
 .flower-count {
-  font-size: 24rpx;
+  font-size: 21rpx;
   color: #5b6169;
-  margin-left: 6rpx;
+  margin-left: 4rpx;
 }
 
 /* ---------------- 已选牌 ---------------- */
@@ -220,15 +249,15 @@ page {
   display: flex;
   flex-direction: row;
   align-items: flex-start;
-  margin-bottom: 8rpx;
+  margin-bottom: 4rpx;
 }
 
 .picked-label {
-  flex: 0 0 56rpx;
-  width: 56rpx;
-  font-size: 24rpx;
+  flex: 0 0 48rpx;
+  width: 48rpx;
+  font-size: 21rpx;
   color: #8a9099;
-  line-height: 98rpx;
+  line-height: 78rpx;
 }
 
 .picked-content {
@@ -240,16 +269,16 @@ page {
 }
 
 .picked-tile {
-  margin: 0 7rpx 7rpx 0;
+  margin: 0 4rpx 4rpx 0;
 }
 
 /* 跟在立牌右侧的「和张」小标签（竖屏尺寸，横屏块里有更小的覆盖） */
 .picked-inline-label {
   flex: 0 0 auto;
-  font-size: 24rpx;
+  font-size: 21rpx;
   color: #8a9099;
-  line-height: 98rpx;
-  margin: 0 6rpx 0 10rpx;
+  line-height: 78rpx;
+  margin: 0 4rpx 0 6rpx;
 }
 
 .meld-inline {
@@ -285,9 +314,9 @@ page {
 }
 
 .picked-status {
-  font-size: 23rpx;
+  font-size: 21rpx;
   color: #8a9099;
-  margin-top: 4rpx;
+  margin-top: 1rpx;
 }
 
 /* ---------------- 算番结果 ---------------- */
@@ -296,29 +325,29 @@ page {
   flex-direction: row;
   align-items: baseline;
   justify-content: space-between;
-  margin-bottom: 6rpx;
+  margin-bottom: 2rpx;
 }
 
 .result-title {
-  font-size: 26rpx;
+  font-size: 22rpx;
   color: #8a9099;
 }
 
 .result-pattern {
-  font-size: 24rpx;
+  font-size: 20rpx;
   color: #5b6169;
 }
 
 .result-total {
-  font-size: 64rpx;
+  font-size: 40rpx;
   font-weight: 700;
   color: #1f2329;
-  line-height: 1.2;
+  line-height: 1.1;
 }
 
 .result-ok {
-  font-size: 24rpx;
-  margin: 4rpx 0 14rpx;
+  font-size: 21rpx;
+  margin: 2rpx 0 6rpx;
 }
 
 .ok-on {
@@ -340,29 +369,29 @@ page {
   flex-direction: row;
   align-items: center;
   background-color: #eef4ff;
-  border-radius: 8rpx;
-  padding: 8rpx 14rpx;
-  margin: 0 12rpx 12rpx 0;
+  border-radius: 6rpx;
+  padding: 4rpx 8rpx;
+  margin: 0 6rpx 6rpx 0;
 }
 
 .chip-v {
-  font-size: 24rpx;
+  font-size: 20rpx;
   color: #2f7ff0;
   font-weight: 700;
-  margin-right: 8rpx;
+  margin-right: 5rpx;
 }
 
 .chip-n {
-  font-size: 24rpx;
+  font-size: 20rpx;
   color: #1f2329;
 }
 
 /* ---------------- 听牌 ---------------- */
 .waits-title {
-  font-size: 28rpx;
+  font-size: 22rpx;
   font-weight: 700;
   color: #1f2329;
-  margin-bottom: 12rpx;
+  margin-bottom: 4rpx;
 }
 
 .waits-row {
@@ -375,24 +404,29 @@ page {
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin: 0 6rpx 10rpx;
+  margin: 0 3rpx 4rpx;
+}
+
+/* 点听牌的按下反馈 */
+.wait-item-hover {
+  opacity: 0.55;
 }
 
 .wait-fan {
-  font-size: 20rpx;
+  font-size: 17rpx;
   color: #1f2329;
-  margin-bottom: 4rpx;
+  margin-bottom: 2rpx;
 }
 
 .wait-tile {
-  width: 60rpx;
-  height: 82rpx;
+  width: 48rpx;
+  height: 66rpx;
 }
 
 /* ---------------- 提示 ---------------- */
 .hint {
-  padding: 10rpx 4rpx 0;
-  font-size: 24rpx;
+  padding: 4rpx 4rpx 0;
+  font-size: 21rpx;
   color: #8a9099;
 }
 
@@ -449,6 +483,38 @@ page {
 }
 
 /* ---------------- 底部标签 ---------------- */
+/* 竖屏：标签栏收起/展开的箭头（默认收起，浮在内容右下角，不占高度、不带底色） */
+.tab-toggle {
+  position: absolute;
+  right: 6rpx;
+  bottom: 6rpx;
+  width: 52rpx;
+  height: 52rpx;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  z-index: 20;
+}
+
+/* 展开时回到正常流，压在标签栏上方 */
+.tab-toggle-open {
+  position: relative;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 34rpx;
+  justify-content: flex-end;
+  padding-right: 20rpx;
+  box-sizing: border-box;
+}
+
+.tab-toggle-icon {
+  font-size: 26rpx;
+  line-height: 1;
+}
+
 .tabbar {
   display: flex;
   flex-direction: row;
@@ -484,12 +550,12 @@ page {
 /* 横屏（宽 > 高）时：牌池 2 行 2 列，和牌选项并入模式行，风位并入风圈行，各处压扁 */
 
 .wrap-land {
-  padding: 6rpx 6rpx 12rpx;
+  padding: 4rpx 6rpx 8rpx;
 }
 
 .sec-land {
-  padding: 8rpx 10rpx;
-  margin-bottom: 6rpx;
+  padding: 6rpx 8rpx;
+  margin-bottom: 4rpx;
 }
 
 /* ---- 牌池：4 行 → 2 行 2 列 ---- */
@@ -512,17 +578,31 @@ page {
   border-radius: 3rpx;
 }
 
-/* ---- 模式按钮 + 和牌选项同一行 ---- */
+/* ---- 第一行：模式（粉） | 和牌选项（绿），左右各一列 ---- */
 .mode-row-land {
-  flex-wrap: wrap;
-  margin-top: 4rpx;
+  margin-top: 2rpx;
+}
+
+.mode-row-land .mode-group {
+  flex: 1;
+  margin-right: 4rpx;
+  padding: 3rpx 5rpx;
+  border-radius: 8rpx;
+}
+
+.opt-row-land {
+  flex: 1;
+  margin-top: 0;
+  padding: 3rpx 5rpx;
+  border-radius: 8rpx;
+  box-sizing: border-box;
 }
 
 .mode-btn-sm {
   flex: 1;
   height: 24rpx;
   line-height: 24rpx;
-  margin-left: 2rpx;
+  margin-left: 1rpx;
   font-size: 10rpx;
   border-width: 1rpx;
   border-radius: 3rpx;
@@ -537,8 +617,8 @@ page {
 .opt-pill-sm {
   flex: 0 0 auto;
   height: 24rpx;
-  margin: 0 0 0 3rpx;
-  padding: 0 4rpx;
+  margin: 0 0 0 2rpx;
+  padding: 0 3rpx;
   border-width: 1rpx;
   border-radius: 3rpx;
 }
@@ -559,20 +639,39 @@ page {
 }
 
 /* ---- 风圈 / 风位合并一行 ---- */
+/* 风圈 / 风位并排一行，各占一半 */
 .wind-rows {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+}
+
+.wind-rows .pill-row {
+  flex: 1;
+}
+
+.wind-rows .pill-row + .pill-row {
+  margin-left: 6rpx;
 }
 
 .wind-rows-land {
   flex-direction: row;
-  margin-top: 3rpx;
+  margin-top: 2rpx;
 }
 
+/* 横屏第二行：色块内边距与列间距跟第一行保持一致 */
 .pill-row-land {
   flex: 1;
   margin-top: 0;
+  padding: 3rpx 5rpx;
+  border-radius: 8rpx;
+  box-sizing: border-box;
 }
+
+.wrap-land .wind-rows .pill-row + .pill-row {
+  margin-left: 4rpx;
+}
+
+/* 两列之间的间距由 .wind-rows .pill-row + .pill-row 统一控制，横竖屏一致 */
 
 .pill-sm {
   height: 22rpx;
@@ -611,8 +710,8 @@ page {
   line-height: 47rpx;
 }
 
-/* 横屏：跟在立牌右侧的「和张」小标签 */
-.picked-inline-label {
+/* 横屏：跟在立牌右侧的「和张」小标签（只在横屏生效，别覆盖竖屏字号） */
+.wrap-land .picked-inline-label {
   flex: 0 0 auto;
   font-size: 10rpx;
   color: #8a9099;
