@@ -61,6 +61,104 @@ page {
 
 .pool-tile {
   margin-right: 16rpx;
+  overflow: visible;   /* 让右上角角标可以露到牌面外 */
+}
+
+/* 牌池右上角角标：按来源上色，同类合并成一个数字 */
+.tile-marks {
+  position: absolute;
+  top: -7rpx;
+  right: -6rpx;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  z-index: 2;
+}
+
+.tile-badge {
+  min-width: 24rpx;
+  height: 24rpx;
+  line-height: 24rpx;
+  padding: 0 3rpx;
+  margin-left: 2rpx;
+  border-radius: 12rpx;
+  text-align: center;
+  font-size: 16rpx;
+  font-weight: 700;
+  color: #ffffff;
+  box-sizing: border-box;
+}
+
+/* 立牌 绿 / 和牌 金 / 吃 青 / 碰 蓝 / 明杠 橙 / 暗杠 紫 */
+.badge-stand {
+  background-color: #2eb872;
+}
+
+.badge-win {
+  background-color: #e0a800;
+}
+
+.badge-chi {
+  background-color: #13b5b1;
+}
+
+.badge-pong {
+  background-color: #2f7ff0;
+}
+
+.badge-minggang {
+  background-color: #f08c34;
+}
+
+.badge-angang {
+  background-color: #9b51e0;
+}
+
+/* 花牌：春夏秋冬梅兰竹菊 各一色 */
+.badge-f0 {
+  background-color: #e0507e;   /* 春 玫红 */
+}
+
+.badge-f1 {
+  background-color: #ef6c4d;   /* 夏 珊瑚 */
+}
+
+.badge-f2 {
+  background-color: #c9a227;   /* 秋 芥黄 */
+}
+
+.badge-f3 {
+  background-color: #3fa9f5;   /* 冬 天蓝 */
+}
+
+.badge-f4 {
+  background-color: #b45fd6;   /* 梅 品紫 */
+}
+
+.badge-f5 {
+  background-color: #2ea3a3;   /* 兰 蓝绿 */
+}
+
+.badge-f6 {
+  background-color: #6aa84f;   /* 竹 草绿 */
+}
+
+.badge-f7 {
+  background-color: #a0673f;   /* 菊 棕 */
+}
+
+/* 花牌比手牌小，角标也小半档 */
+.flower-tile .tile-marks {
+  top: -6rpx;
+  right: -5rpx;
+}
+
+.flower-tile .tile-badge {
+  min-width: 22rpx;
+  height: 22rpx;
+  line-height: 22rpx;
+  border-radius: 11rpx;
+  font-size: 15rpx;
 }
 
 /* ---------------- 模式 ---------------- */
@@ -231,6 +329,7 @@ page {
   height: 68rpx;
   margin-right: 4rpx;
   border-color: #dfe3e8;
+  overflow: visible;   /* 让角标露到牌面外 */
 }
 
 .flower-on {
@@ -576,6 +675,22 @@ page {
   margin-right: 3rpx;
   border-width: 1rpx;
   border-radius: 3rpx;
+}
+
+/* 横屏小牌上的角标跟着缩 */
+.wrap-land .tile-marks {
+  top: -5rpx;
+  right: -4rpx;
+}
+
+.wrap-land .tile-badge {
+  min-width: 16rpx;
+  height: 16rpx;
+  line-height: 16rpx;
+  padding: 0 2rpx;
+  margin-left: 1rpx;
+  border-radius: 8rpx;
+  font-size: 11rpx;
 }
 
 /* ---- 第一行：模式（粉） | 和牌选项（绿），左右各一列 ---- */

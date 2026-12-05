@@ -28,6 +28,10 @@
                 bindtap="onPickTile"
               >
                 <image class="tile-img" src="/assets/tiles/{{t.code}}.png" mode="aspectFit" />
+                <!-- 右上角角标：立牌 / 和牌 / 吃 / 碰 / 明杠 / 暗杠 各一种颜色 -->
+                <view class="tile-marks" wx:if="{{t.marks.length}}">
+                  <view class="tile-badge {{mk.cls}}" wx:for="{{t.marks}}" wx:for-item="mk" wx:key="k">{{mk.n}}</view>
+                </view>
               </view>
             </view>
           </view>
@@ -130,6 +134,10 @@
               bindtap="onToggleFlower"
             >
               <image class="tile-img" src="/assets/flowers/{{item.code}}.png" mode="aspectFit" />
+              <!-- 花牌角标：每张花牌一种颜色（badge-f0 … badge-f7） -->
+              <view class="tile-marks" wx:if="{{item.on}}">
+                <view class="tile-badge badge-f{{item.i}}">1</view>
+              </view>
             </view>
             <text class="flower-count {{landscape ? 'flower-count-sm' : ''}}">{{flowers}} 张</text>
           </view>

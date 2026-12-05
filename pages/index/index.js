@@ -1,5 +1,5 @@
 // pages/index/index.js
-// 国标麻将算番器（由桌面版算番核心 mahjong_core.py 移植为纯 JS）
+// 国标麻将算番器（由 桌面版算番核心 mahjong_core.py 移植为纯 JS）
 //
 // 牌张编码（与桌面版一致）：
 //   0..8   B1..B9   筒
@@ -1612,7 +1612,8 @@ const USAGE_BLOCKS = [
       '立牌填满时自动算番：显示和张、总番与命中的番种。',
       '差一张时显示「听 N 张牌」，点其中任意一张就当作和张，直接算番。',
       '立牌的最后一张默认是和张，直接点这张牌可以取消它（退回差一张的状态）。',
-      '番种合计满 8 分才算起和，花牌每张 1 番但不计入起和分。'
+      '番种合计满 8 分才算起和，花牌每张 1 番但不计入起和分。',
+      '算出番后会自动念出「合计 N 番」，番数变了才会重念。'
     ]
   },
   {
@@ -1640,13 +1641,25 @@ function tilesOf(tids, prefix) {
   return out;
 }
 
-function makePool() {
+// roleMap：牌 id -> { stand/win/chi/pong/minggang/angang: 张数 }
+// 转成右上角角标数组，一类一个色块
+function makePool(roleMap) {
   const rows = [];
   for (let r = 0; r < POOL_ROWS.length; r++) {
     const row = [];
     for (let i = 0; i < POOL_ROWS[r].length; i++) {
       const tid = POOL_ROWS[r][i];
-      row.push({ tid: tid, code: codeOf(tid) });
+      const m = (roleMap && roleMap[tid]) || null;
+      const marks = [];
+      if (m) {
+        if (m.stand) marks.push({ k: 's', n: m.stand, cls: 'badge-stand' });
+        if (m.win) marks.push({ k: 'w', n: m.win, cls: 'badge-win' });
+        if (m.chi) marks.push({ k: 'c', n: m.chi, cls: 'badge-chi' });
+        if (m.pong) marks.push({ k: 'p', n: m.pong, cls: 'badge-pong' });
+        if (m.minggang) marks.push({ k: 'mk', n: m.minggang, cls: 'badge-minggang' });
+        if (m.angang) marks.push({ k: 'ak', n: m.angang, cls: 'badge-angang' });
+      }
+      row.push({ tid: tid, code: codeOf(tid), marks: marks });
     }
     rows.push(row);
   }
@@ -1665,6 +1678,40 @@ function makeWinds(suffix) {
 function makeFlowerList() {
   return FLOWERS.map((n, i) => ({ i: i, name: n, code: 'f' + (i + 1), on: false }));
 }
+
+// ---------- 读番语音 ----------
+// 素材在 assets/audio（晓辰语音包）：d0~d9 / shi(十) / bai(百) / heji(合计) / fan(番)
+// 念法：合计 + 中文读法 + 番，例 123 → 合计一百二十三番，15 → 合计十五番
+function numberClips(n) {
+  const v = Math.floor(Math.abs(n || 0));
+  if (!v) return ['d0'];
+  if (v >= 1000) {
+    // 素材里没有「千」，四位数以上逐位念
+    return String(v).split('').map((ch) => 'd' + ch);
+  }
+  const out = [];
+  const bai = Math.floor(v / 100);
+  const rest = v % 100;
+  if (bai) out.push('d' + bai, 'bai');
+  if (rest) {
+    if (bai && rest < 10) out.push('d0');   // 105 → 一百零五
+    const shi = Math.floor(rest / 10);
+    const ge = rest % 10;
+    if (shi) {
+      if (!(shi === 1 && !bai)) out.push('d' + shi);   // 15 → 十五；110 → 一百一十
+      out.push('shi');
+    }
+    if (ge) out.push('d' + ge);
+  }
+  return out;
+}
+
+function scoreVoiceClips(total) {
+  return ['heji'].concat(numberClips(total), ['fan']);
+}
+
+// 全部片段清单：用来预建播放实例（见 initVoice）
+const VOICE_FILES = ['d0', 'd1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'd8', 'd9', 'shi', 'bai', 'heji', 'fan'];
 
 Page({
   data: {
@@ -1699,6 +1746,7 @@ Page({
   onLoad() {
     // 内部状态：立牌 / 副露 / 正在拼的那一组
     this.s = { stand: [], melds: [], pending: [] };
+    this.initVoice();
     this._onResize = (res) => this.applyOrientation(res);
     if (wx.onWindowResize) wx.onWindowResize(this._onResize);
     this.applyOrientation();
@@ -1707,6 +1755,7 @@ Page({
 
   onUnload() {
     if (wx.offWindowResize && this._onResize) wx.offWindowResize(this._onResize);
+    this.destroyVoice();
   },
 
   // 横屏（宽 > 高）：牌池排 2 行 2 列，按键与标签栏压扁
@@ -1915,6 +1964,68 @@ Page({
     this.setData({ tabbarOpen: !this.data.tabbarOpen });
   },
 
+  /* ---------------- 读番语音 ---------------- */
+
+  initVoice() {
+    this._clips = [];
+    this._lastSpoken = null;
+    this._voicePool = {};
+    if (!wx.createInnerAudioContext) return;
+    // 每段一个实例并预加载：复用一个实例来回换 src 要重新解码，
+    // onEnded 到下一段出声之间会空出 100~300ms，念「合计八十番」听着像一顿一顿
+    VOICE_FILES.forEach((f) => {
+      const ac = wx.createInnerAudioContext({ useWebAudioImplement: true });
+      ac.autoplay = false;
+      // 一段念完接着念下一段；出错也跳过，别卡住
+      ac.onEnded(() => this.playNextClip());
+      ac.onError(() => this.playNextClip());
+      ac.src = '/assets/audio/' + f + '.mp3';
+      this._voicePool[f] = ac;
+    });
+  },
+
+  playNextClip() {
+    const f = this._clips && this._clips.shift();
+    if (!f) return;
+    const ac = this._voicePool && this._voicePool[f];
+    if (!ac) return;
+    // 预加载好的实例直接播，把段间空档压到最小
+    if (ac.currentTime > 0) ac.seek(0);
+    ac.play();
+  },
+
+  stopVoice() {
+    const pool = this._voicePool;
+    if (!pool) return;
+    for (const f in pool) {
+      try {
+        pool[f].stop();
+      } catch (e) {
+        // 没在播的实例 stop 会报错，忽略
+      }
+    }
+  },
+
+  destroyVoice() {
+    const pool = this._voicePool;
+    if (!pool) return;
+    for (const f in pool) {
+      try {
+        pool[f].destroy();
+      } catch (e) {}
+    }
+    this._voicePool = null;
+  },
+
+  // 念「合计 N 番」；番数变了才重念
+  speakTotal(total) {
+    if (!this._voicePool) return;
+    this.stopVoice();
+    this._clips = scoreVoiceClips(total);
+    this._lastSpoken = total;
+    this.playNextClip();
+  },
+
   /* ---------------- 派生数据 ---------------- */
 
   countTile(tid) {
@@ -2030,7 +2141,25 @@ Page({
       + picked + ' 张';
     if (melds.length) statusText += '（副露 ' + melds.length + ' 组）';
 
+    // 牌池角标：按来源分类统计（立牌 / 和牌 / 吃 / 碰 / 明杠 / 暗杠 各一色）
+    const roleMap = {};
+    const mark = (tid, role) => {
+      if (!roleMap[tid]) roleMap[tid] = {};
+      roleMap[tid][role] = (roleMap[tid][role] || 0) + 1;
+    };
+    // 正在拼的那一组，按当前模式上色
+    for (let i = 0; i < this.s.pending.length; i++) mark(this.s.pending[i], this.data.mode);
+    for (let i = 0; i < stand.length; i++) {
+      mark(stand[i], score && i === stand.length - 1 ? 'win' : 'stand');
+    }
+    for (let i = 0; i < melds.length; i++) {
+      const m = melds[i];
+      const role = m.kind === 'kong' ? (m.concealed ? 'angang' : 'minggang') : m.kind;
+      for (let j = 0; j < m.tiles.length; j++) mark(m.tiles[j], role);
+    }
+
     this.setData({
+      pool: makePool(roleMap),
       meldGroups: meldGroups,
       pending: tilesOf(this.s.pending, 'p-'),
       slots: slots,
@@ -2042,5 +2171,12 @@ Page({
       statusText: statusText,
       hint: hint
     });
+
+    // 出番就念一遍；番数没变不重复念，手牌清空后下次重新念
+    if (score) {
+      if (score.total !== this._lastSpoken) this.speakTotal(score.total);
+    } else {
+      this._lastSpoken = null;
+    }
   }
 });
